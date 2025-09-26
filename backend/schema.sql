@@ -1,0 +1,17 @@
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT,
+  email TEXT UNIQUE,
+  password_hash TEXT,
+  consent_given INTEGER DEFAULT 0,
+  points INTEGER DEFAULT 0,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS risk_scores (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER,
+  risk_score REAL,
+  disease_breakdown TEXT,
+  llm_text TEXT,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
